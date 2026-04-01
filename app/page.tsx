@@ -5,6 +5,7 @@ import { API_URL, IMAGE_PATH } from "@/constants";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Star } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   const [movies, setMovies] = useState<IMovie[]>([]);
@@ -68,7 +69,7 @@ export default function Home() {
 
       <div className="grid grid-cols-5 gap-6">
         {movies.map((movie) => (
-          <div key={movie.id} className="group">
+          <Link key={movie.id} href={`/movies/${movie.id}`} className="group">
             <div className="relative cursor-pointer group overflow-hidden rounded-xl">
               <Image
                 className="group-hover:scale-110 duration-500 h-full w-full object-cover"
@@ -102,7 +103,7 @@ export default function Home() {
                 {movie.release_date?.split("-")[0] || "N/A"}
               </p>
             </div>
-          </div>
+          </Link>
         ))}
       </div>
       </div>
